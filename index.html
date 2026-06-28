@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FinTrack Pro | Personal Finance Tracker</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="logo">
+        <span>💰</span>
+        <h2>FinTrack Pro</h2>
+      </div>
+
+      <ul class="nav-links">
+        <li>
+          <a href="#" class="nav-link active" data-page="dashboard">
+            Dashboard
+          </a>
+        </li>
+
+        <li>
+          <a href="#" class="nav-link" data-page="settings"> Settings </a>
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+        <button id="addTransactionBtn" class="btn btn-primary">
+          + Add Transaction
+        </button>
+
+        <button id="logoutBtn" class="btn btn-danger">Logout</button>
+      </div>
+    </nav>
+
+    <main class="main-container">
+      <section id="dashboardPage" class="page active-page">
+        <div class="welcome-section">
+          <h1>
+            Welcome,
+            <span id="displayName">User</span>
+          </h1>
+
+          <p>Track your income, expenses, and financial health in real-time.</p>
+        </div>
+
+        <section class="stats-grid">
+          <div class="stat-card balance-card">
+            <h3>Current Balance</h3>
+            <h2 id="balanceAmount">$0.00</h2>
+          </div>
+
+          <div class="stat-card income-card">
+            <h3>Total Income</h3>
+            <h2 id="incomeAmount">$0.00</h2>
+          </div>
+
+          <div class="stat-card expense-card">
+            <h3>Total Expense</h3>
+            <h2 id="expenseAmount">$0.00</h2>
+          </div>
+
+          <div class="stat-card transaction-card">
+            <h3>Total Transactions</h3>
+            <h2 id="transactionCount">0</h2>
+          </div>
+        </section>
+
+        <section class="chart-section card">
+          <div class="section-header">
+            <h2>Cash Flow Overview</h2>
+          </div>
+
+          <div class="chart-container">
+            <canvas id="cashFlowChart"></canvas>
+          </div>
+        </section>
+
+        <section class="transaction-section card">
+          <div class="section-header">
+            <h2>Transactions</h2>
+
+            <div class="filter-buttons">
+              <button class="filter-btn active-filter" data-filter="all">
+                All Types
+              </button>
+
+              <button class="filter-btn" data-filter="income">
+                Income Only
+              </button>
+
+              <button class="filter-btn" data-filter="expense">
+                Expense Only
+              </button>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Description</th>
+                  <th>Category</th>
+                  <th>Type</th>
+                  <th>Amount</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+
+              <tbody id="transactionTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section id="settingsPage" class="page">
+        <div class="settings-container">
+          <div class="settings-card">
+            <h2>Profile Settings</h2>
+
+            <div class="form-group">
+              <label for="userName"> Display Name </label>
+
+              <input type="text" id="userName" placeholder="Enter your name" />
+            </div>
+
+            <div class="form-group">
+              <label for="currencySelect"> Preferred Currency </label>
+
+              <select id="currencySelect">
+                <option value="$">USD ($)</option>
+
+                <option value="€">EUR (€)</option>
+
+                <option value="£">GBP (£)</option>
+
+                <option value="₹">INR (₹)</option>
+
+                <option value="¥">JPY (¥)</option>
+              </select>
+            </div>
+
+            <div class="form-group toggle-group">
+              <label> Dark Mode </label>
+
+              <label class="switch">
+                <input type="checkbox" id="darkModeToggle" />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="settings-actions">
+              <button id="saveSettingsBtn" class="btn btn-primary">
+                Save Settings
+              </button>
+
+              <button id="resetDataBtn" class="btn btn-danger">
+                Reset All Data
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="transactionModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Add Transaction</h2>
+
+          <button id="closeModalBtn" class="close-btn">&times;</button>
+        </div>
+
+        <form id="transactionForm">
+          <div class="form-group">
+            <label for="transactionType"> Transaction Type </label>
+
+            <select id="transactionType" required>
+              <option value="">Select Type</option>
+
+              <option value="income">Income</option>
+
+              <option value="expense">Expense</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="transactionDescription"> Description </label>
+
+            <input
+              type="text"
+              id="transactionDescription"
+              placeholder="Enter description"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="transactionAmount"> Amount </label>
+
+            <input
+              type="number"
+              id="transactionAmount"
+              min="0"
+              step="0.01"
+              placeholder="Enter amount"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="transactionDate"> Date </label>
+
+            <input type="date" id="transactionDate" required />
+          </div>
+
+          <div class="form-group">
+            <label for="transactionCategory"> Category </label>
+
+            <select id="transactionCategory" required>
+              <option value="">Select Category</option>
+
+              <option value="Food & Dining">Food & Dining</option>
+
+              <option value="Shopping">Shopping</option>
+
+              <option value="Recharge & Bills">Recharge & Bills</option>
+
+              <option value="Petrol & Auto">Petrol & Auto</option>
+
+              <option value="Utilities">Utilities</option>
+
+              <option value="Salary">Salary</option>
+
+              <option value="Entertainment">Entertainment</option>
+
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary full-width">
+            Save Transaction
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div id="toast" class="toast">Action Completed</div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
